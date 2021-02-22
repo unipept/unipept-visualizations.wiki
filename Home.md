@@ -16,7 +16,7 @@ This package already exists for quite some time now and has been completely mode
 * Sunburst
 
 ## Non-Hierarchical Quantitative Data Visualizations
-* Heatmap
+* [Heatmap](https://github.com/unipept/unipept-visualizations/wiki/Heatmap)
 
 ## Transition
 * Transition
