@@ -15,6 +15,8 @@ This package already exists for quite some time now and has been completely mode
 * Treemap
 * Sunburst
 
+* DataNode (input)
+
 ## Non-Hierarchical Quantitative Data Visualizations
 * [Heatmap](https://github.com/unipept/unipept-visualizations/wiki/Heatmap)
 
