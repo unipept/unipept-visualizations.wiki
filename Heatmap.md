@@ -1,0 +1,128 @@
+The Heatmap is a visualization that shows magnitude of a phenomenon as color in two dimensions. The brightness of every cell in the heatmap depends on the value of the underlying data point. All rows and columns of the heatmap can be clustered and reordered. This means that rows and columns that are most similar to each other will be placed close to each other. A dendrogram can, optionally, be enabled which shows the different steps in which clusters are merged. For more information on clustering, see this [page on Wikipedia](https://en.wikipedia.org/wiki/UPGMA) about the UPGMA algorithm.
+
+![Heatmap showcase](https://raw.githubusercontent.com/unipept/unipept-visualizations/develop/examples/heatmap.png)
+A [live example of this visualization](https://observablehq.com/@pverscha/unipept-heatmap-v2-live-example) can be found on Observable.
+
+# Internals
+The heatmap has been developed to render large amounts of data as fast as possible. To achieve this goal, it uses a HTML Canvas under the hood (in combination with D3v6). The native refresh speed of most monitors can be achieved with heatmaps consisting of up to 300 * 300 elements.
+
+# API
+## Heatmap
+### `constructor`
+The constructor of the `Heatmap` class automatically starts rendering the heatmap upon invocation and has following
+signature:
+
+* `elementIdentifier: HTMLElement`: The `HTMLElement` in which the heatmap should be rendered.
+* `values: number[][]`: A two-dimensional array with all the values that should be visualized. These values will be normalized to the `[0, 1]`-interval before they are rendered by the heatmap.
+* `rowLabels: string[]`: Labels for the rows of the Heatmap.
+* `columnLabels: string[]`: Labels for the columns of the Heatmap.
+* `options: HeatmapSettings` (*optional*): Can be used to configure the Heatmap before rendering. See 
+[below]("#HeatmapSettings") for all options that are currently supported.
+
+### `async cluster: Promise<void>`
+By calling `cluster()` upon a previously constructed heatmap object, the rows and columns of the heatmap are clustered
+using the UPGMA-algorithm, and reordered using the MOLO-heuristic. Rows are clustered first, then columns. The heatmap
+will render an animation to reorder the different rows and columns (if animations are enabled) clearing up what happens
+for the user. This function accepts one parameter:
+* `toCluster: "all" | "columns" | "rows" | "none"`: Pass one of the accepted values to respectively cluster both rows and columns, only columns, only rows or nothing.
+
+### `reset`
+The complete visualization can be rerendered by calling `reset()`.
+
+### `toSVG`
+Export the heatmap to SVG. This function produces a valid SVG-string that can directly be downloaded or rendered. Note
+that it can a significant time to perform this function for very large heatmaps. It's recommended to wrap this function
+in a Worker thread to avoid blocking the main UI-thread in that case. This method takes the following list of arguments:
+* `fontSize: number = 14`: Size of the font that should be used for the labels in the SVG-version of this visualization.
+* `squareDimension: number = 20`: Width and height (in pixels) of one square in the produced heatmap.
+* `squarePadding: number = 2`: Amount of space between squares in both the horizontal and vertical direction (in pixels).
+* `visualizationTextPadding: number = 4`: Amount of space between the heatmap itself and the labels on both axes.
+
+### `resize`
+Resize the canvas and the embedded visualization without resetting all other state. If you need to change the dimensions of the heatmap without triggering the animations, you should use this method. The following arguments are required:
+* `newWidth: number`: Desired new width of the visualization (in pixels).
+* `newHeight: number`: Desired new height of the visualization (in pixels).
+
+## HeatmapValue
+A HeatmapValue object represents one value (or one grid) in the heatmap. This interface keeps track of the decimal
+value, row index, column index and color for one square of the grid.
+
+* `value`: Decimal value that is being rendered on the heatmap.
+* `rowId`: Row index of the current position of this value in the heatmap grid.
+* `colId`: Column index of the current position of this value in the heatmap grid.
+* `color`: Color that's associated with this value.
+
+## HeatmapSettingss
+A `HeatmapSettings` object can be used to fully configure the heatmap and specifies a variety of properties that can
+be used to complete change the heatmap:
+
+* `width` (*optional*, default = 800): Maximum width of the visualization in pixels.
+* `height` (*optional*, default = 800): Maximum height of the visualization in pixels.
+* `enableTooltips` (*optional*, default = true): Are tooltips shown when hovering over an element in the heatmap? 
+* `initialTextWidth` (*optional*, default = 100): The amount of pixels that can maximally be used for row labels when 
+initially rendering the heatmap.
+* `initialTextHeight` (*optional*, default = 100): The amount of pixels that can maximally be used for column labels 
+when initially rendering the heatmap.
+* `squarePadding` (*optional*, default = 2): Padding between squares in the heatmap grid (in pixels). Set to 0 for no 
+padding.
+* `visualizationTextPadding` (*optional*, default = 4): Padding between the visualization and the labels (in pixels). 
+This padding is applied to both the row and column labels.
+* `fontSize` (*optional*, default = 14): Font size for labels, when current label is not highlighted. Size must be given
+in pixels.
+* `labelColor` (*optional*, default = "#404040"): Color of label text, when label is not highlighted. Value should be a 
+valid HTML color string (hexadecimal).
+* `highlightSelection` (*optional*, default = true): Should the row, column and square that are currently being hovered 
+by the mouse cursor be highlighted?
+* `highlightFontSize` (*optional*, default = 16): Font size for labels, when current label is highlighted. Size must be 
+given in pixels.
+* `highlightFontColor` (*optional*, default = "black"): Color of label text, when label is highlighted. Value should be
+a valid HTML color string (hexadecimal).
+* `className` (*optional*, default = "heatmap"): Classname that's internally used for the object.
+* `animationsEnabled` (*optional*, default = true): Determines if animations should be rendered when rows and columns 
+are reordered.
+* `animationDuration` (*optional*, default = 2000): Determines how long animations should take, if they are enabled. 
+Time should be given in milliseconds.
+* `transition` (*optional*, default = `Transition.easeInEaseOutCubic`): Transition effect that should be applied to the 
+reordering animation. Pass a predefined function from the [Transition]("#Transition") namespace, or provide your own 
+function that maps a value from [0, 1] to [0, 1].
+* `minColor` (*optional*, default = "#EEEEEE"): Color value that should be used to render squares with the lowest 
+possible value. All other values between min and max value will be colored with a color value interpolated between 
+minColor and maxColor. Value should be a valid HTML color string.
+* `maxColor` (*optional*, default = "#1565C0"): Color value that should be used to render squares with the highest 
+possible value. All other values between min and max value will be colored with a color value interpolated between 
+minColor and maxColor. Value should be a valid HTML color string.
+* `colorBuckets` (*optional*, default = 50): How many distinct colors between minColor and maxColor should be used for 
+the heatmap (this value thus determines the size of the color palette). Increasing this value will decrease the 
+heatmap's performance.
+* `dendrogramEnabled (*optional*, default = false)`: Should a dendrogram be shown next to the rows and columns of the visualization?
+* `dendrogramWidth (*optional*, default = 100)`: Maximum amount of pixels that can be taken in by the dendrogram.
+* `dendrogramLineWidth (*optional*, default = 1)`: Width (in pixels) of each line in the dendrogram.
+* `dendrogramColor (*optional*, default = "#404040")`: Color of the lines in the dendrogram (must be a valid HTML color string).
+* `getToolTip` (*optional*, default = generic tooltip function) Returns the html to use as tooltip for a cell. Is called
+with a HeatmapValue that represents the current cell and the row and column objects associated with the highlighted 
+cell as parameters. The result of getTooltipTitle is used for the header and getTooltipText is used for the body of 
+the tooltip by default. This function needs to return a string representing HTML-code that will be executed and 
+receives 3 parameters:
+    * `HeatmapValue`: which represents the current cell over which the user is hovering.
+    * `HeatmapFeature`: an element that represents the current row over which the user is hovering.
+    * `HeatmapFeature`: an element that represents the current column over which the user is hovering.
+**NOTE: Be very cautious in passing user input directly as a result of this function. Please always sanitize the user's
+input before returning it, as this might lead to reflected XSS-attacks.**
+* `getTooltipTitle` (*optional*, default = generic title function) Returns text that's being used for the title of a 
+tooltip. This tooltip provides information to the user about the value that's currently hovered by the mouse cursor.
+This function needs to return a string representing HTML-code that will be executed and 
+receives 3 parameters:
+    * `HeatmapValue`: which represents the current cell over which the user is hovering.
+    * `HeatmapFeature`: an element that represents the current row over which the user is hovering.
+    * `HeatmapFeature`: an element that represents the current column over which the user is hovering.
+**NOTE: Be very cautious in passing user input directly as a result of this function. Please always sanitize the user's
+input before returning it, as this might lead to reflected XSS-attacks.**
+* `getTooltipText` (*optional*, default = generic body function) Returns text that's being used for the body of a 
+tooltip. This tooltip provides information to the user about the value that's currently hovered by the mouse cursor.
+This function needs to return a string representing HTML-code that will be executed and 
+receives 3 parameters:
+    * `HeatmapValue`: which represents the current cell over which the user is hovering.
+    * `HeatmapFeature`: an element that represents the current row over which the user is hovering.
+    * `HeatmapFeature`: an element that represents the current column over which the user is hovering.
+**NOTE: Be very cautious in passing user input directly as a result of this function. Please always sanitize the user's
+input before returning it, as this might lead to reflected XSS-attacks.**
