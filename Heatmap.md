@@ -6,6 +6,8 @@ A [live example of this visualization](https://observablehq.com/@pverscha/unipep
 # Internals
 The heatmap has been developed to render large amounts of data as fast as possible. To achieve this goal, it uses a HTML Canvas under the hood (in combination with D3v6). The native refresh speed of most monitors can be achieved with heatmaps consisting of up to 300 * 300 elements.
 
+The heatmap uses the UPGMA algorithm to cluster the different rows and columns and uses the [MOLO heuristic](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4162509/) to reorder the clustered items.
+
 # API
 ## Heatmap
 ### `constructor`
