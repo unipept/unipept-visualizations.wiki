@@ -83,7 +83,7 @@ are reordered.
 * `animationDuration` (*optional*, default = 2000): Determines how long animations should take, if they are enabled. 
 Time should be given in milliseconds.
 * `transition` (*optional*, default = `Transition.easeInEaseOutCubic`): Transition effect that should be applied to the 
-reordering animation. Pass a predefined function from the [Transition]("#Transition") namespace, or provide your own 
+reordering animation. Pass a predefined function from the [Transition](https://github.com/unipept/unipept-visualizations/wiki/Transition) namespace, or provide your own 
 function that maps a value from [0, 1] to [0, 1].
 * `minColor` (*optional*, default = "#EEEEEE"): Color value that should be used to render squares with the lowest 
 possible value. All other values between min and max value will be colored with a color value interpolated between 
