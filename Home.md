@@ -19,7 +19,7 @@ This package already exists for quite some time now and has been completely mode
 * [Heatmap](https://github.com/unipept/unipept-visualizations/wiki/Heatmap)
 
 ## Transition
-* Transition
+* [Transition](https://github.com/unipept/unipept-visualizations/wiki/Heatmap)
 
 ## Color
 * ColorPalette
