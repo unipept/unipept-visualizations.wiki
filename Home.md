@@ -12,7 +12,7 @@ This package already exists for quite some time now and has been completely mode
 # API
 ## Hierarchical Quantitative Data Visualizations
 ### Visualizations
-* Treeview
+* [Treeview](https://github.com/unipept/unipept-visualizations/wiki/Treeview)
 * Treemap
 * Sunburst
 
