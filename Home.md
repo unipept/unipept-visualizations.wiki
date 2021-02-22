@@ -26,7 +26,7 @@ This package already exists for quite some time now and has been completely mode
 * [Transition](https://github.com/unipept/unipept-visualizations/wiki/Transition)
 
 ## Color
-* ColorPalette
+* [ColorPalette](https://github.com/unipept/unipept-visualizations/wiki/ColorPalette)
 
 ## Utilities
-* StringUtils
+* [StringUtils](https://github.com/unipept/unipept-visualizations/wiki/StringUtils)
