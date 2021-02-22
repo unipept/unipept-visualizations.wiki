@@ -17,7 +17,7 @@ This package already exists for quite some time now and has been completely mode
 * Sunburst
 
 ### Data input format
-* DataNode
+* [DataNode](https://github.com/unipept/unipept-visualizations/wiki/DataNode)
 
 ## Non-Hierarchical Quantitative Data Visualizations
 * [Heatmap](https://github.com/unipept/unipept-visualizations/wiki/Heatmap)
