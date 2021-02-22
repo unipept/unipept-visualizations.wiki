@@ -11,11 +11,13 @@ This package already exists for quite some time now and has been completely mode
 
 # API
 ## Hierarchical Quantitative Data Visualizations
+### Visualizations
 * Treeview
 * Treemap
 * Sunburst
 
-* DataNode (input)
+### Data input format
+* DataNode
 
 ## Non-Hierarchical Quantitative Data Visualizations
 * [Heatmap](https://github.com/unipept/unipept-visualizations/wiki/Heatmap)
