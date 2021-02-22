@@ -14,7 +14,7 @@ This package already exists for quite some time now and has been completely mode
 ### Visualizations
 * [Treeview](https://github.com/unipept/unipept-visualizations/wiki/Treeview)
 * [Treemap](https://github.com/unipept/unipept-visualizations/wiki/Treemap)
-* Sunburst
+* [Sunburst](https://github.com/unipept/unipept-visualizations/wiki/Sunburst)
 
 ### Data input format
 * [DataNode](https://github.com/unipept/unipept-visualizations/wiki/DataNode)
