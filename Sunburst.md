@@ -47,3 +47,7 @@ input before returning it, as this might lead to reflected XSS-attacks.**
     * `d: DataNode`: Node for which the tooltip body text should be returned.
 **NOTE: Be very cautious in passing user input directly as a result of this function. Please always sanitize the user's
 input before returning it, as this might lead to reflected XSS-attacks.**
+* `getLabel` (*optional*, default = function that returns the name of a node): Function that should return the label that needs to be associated to a node. This function is called with 1 parameter and should return a string:
+    * `d: DataNode`: Node for which the label should be returned.
+* `getTitleText` (*optional*, default = returns the label for a node): Function that should return the label or title text that's associated to a breadcrumb for a specific node. This function is called with 1 parameter and should return a string:
+    * `d: DataNode`: Node for which the label / title text should be returned.
