@@ -56,48 +56,51 @@ value, row index, column index and color for one square of the grid.
 A `HeatmapSettings` object can be used to fully configure the heatmap and specifies a variety of properties that can
 be used to complete change the heatmap:
 
-* `width` (*optional*, default = 800): Maximum width of the visualization in pixels.
-* `height` (*optional*, default = 800): Maximum height of the visualization in pixels.
-* `enableTooltips` (*optional*, default = true): Are tooltips shown when hovering over an element in the heatmap? 
-* `initialTextWidth` (*optional*, default = 100): The amount of pixels that can maximally be used for row labels when 
+### Values
+* `width: number` (*optional*, default = 800): Maximum width of the visualization in pixels.
+* `height: number` (*optional*, default = 800): Maximum height of the visualization in pixels.
+* `enableTooltips: boolean` (*optional*, default = true): Are tooltips shown when hovering over an element in the heatmap? 
+* `initialTextWidth: number` (*optional*, default = 100): The amount of pixels that can maximally be used for row labels when 
 initially rendering the heatmap.
-* `initialTextHeight` (*optional*, default = 100): The amount of pixels that can maximally be used for column labels 
+* `initialTextHeight: number` (*optional*, default = 100): The amount of pixels that can maximally be used for column labels 
 when initially rendering the heatmap.
-* `squarePadding` (*optional*, default = 2): Padding between squares in the heatmap grid (in pixels). Set to 0 for no 
+* `squarePadding: number` (*optional*, default = 2): Padding between squares in the heatmap grid (in pixels). Set to 0 for no 
 padding.
-* `visualizationTextPadding` (*optional*, default = 4): Padding between the visualization and the labels (in pixels). 
+* `visualizationTextPadding: number` (*optional*, default = 4): Padding between the visualization and the labels (in pixels). 
 This padding is applied to both the row and column labels.
-* `fontSize` (*optional*, default = 14): Font size for labels, when current label is not highlighted. Size must be given
+* `fontSize: number` (*optional*, default = 14): Font size for labels, when current label is not highlighted. Size must be given
 in pixels.
-* `labelColor` (*optional*, default = "#404040"): Color of label text, when label is not highlighted. Value should be a 
+* `labelColor: string` (*optional*, default = "#404040"): Color of label text, when label is not highlighted. Value should be a 
 valid HTML color string (hexadecimal).
-* `highlightSelection` (*optional*, default = true): Should the row, column and square that are currently being hovered 
+* `highlightSelection: boolean` (*optional*, default = true): Should the row, column and square that are currently being hovered 
 by the mouse cursor be highlighted?
-* `highlightFontSize` (*optional*, default = 16): Font size for labels, when current label is highlighted. Size must be 
+* `highlightFontSize: number` (*optional*, default = 16): Font size for labels, when current label is highlighted. Size must be 
 given in pixels.
-* `highlightFontColor` (*optional*, default = "black"): Color of label text, when label is highlighted. Value should be
+* `highlightFontColor: string` (*optional*, default = "black"): Color of label text, when label is highlighted. Value should be
 a valid HTML color string (hexadecimal).
-* `className` (*optional*, default = "heatmap"): Classname that's internally used for the object.
-* `animationsEnabled` (*optional*, default = true): Determines if animations should be rendered when rows and columns 
+* `className: string` (*optional*, default = "heatmap"): Classname that's internally used for the object.
+* `animationsEnabled: boolean` (*optional*, default = true): Determines if animations should be rendered when rows and columns 
 are reordered.
-* `animationDuration` (*optional*, default = 2000): Determines how long animations should take, if they are enabled. 
+* `animationDuration: number` (*optional*, default = 2000): Determines how long animations should take, if they are enabled. 
 Time should be given in milliseconds.
-* `transition` (*optional*, default = `Transition.easeInEaseOutCubic`): Transition effect that should be applied to the 
+* `transition: (number) => (number)` (*optional*, default = `Transition.easeInEaseOutCubic`): Transition effect that should be applied to the 
 reordering animation. Pass a predefined function from the [Transition](https://github.com/unipept/unipept-visualizations/wiki/Transition) namespace, or provide your own 
 function that maps a value from [0, 1] to [0, 1].
-* `minColor` (*optional*, default = "#EEEEEE"): Color value that should be used to render squares with the lowest 
+* `minColor: string` (*optional*, default = "#EEEEEE"): Color value that should be used to render squares with the lowest 
 possible value. All other values between min and max value will be colored with a color value interpolated between 
 minColor and maxColor. Value should be a valid HTML color string.
-* `maxColor` (*optional*, default = "#1565C0"): Color value that should be used to render squares with the highest 
+* `maxColor: string` (*optional*, default = "#1565C0"): Color value that should be used to render squares with the highest 
 possible value. All other values between min and max value will be colored with a color value interpolated between 
 minColor and maxColor. Value should be a valid HTML color string.
-* `colorBuckets` (*optional*, default = 50): How many distinct colors between minColor and maxColor should be used for 
+* `colorBuckets: number` (*optional*, default = 50): How many distinct colors between minColor and maxColor should be used for 
 the heatmap (this value thus determines the size of the color palette). Increasing this value will decrease the 
 heatmap's performance.
-* `dendrogramEnabled (*optional*, default = false)`: Should a dendrogram be shown next to the rows and columns of the visualization?
-* `dendrogramWidth (*optional*, default = 100)`: Maximum amount of pixels that can be taken in by the dendrogram.
-* `dendrogramLineWidth (*optional*, default = 1)`: Width (in pixels) of each line in the dendrogram.
-* `dendrogramColor (*optional*, default = "#404040")`: Color of the lines in the dendrogram (must be a valid HTML color string).
+* `dendrogramEnabled: boolean` (*optional*, default = false): Should a dendrogram be shown next to the rows and columns of the visualization?
+* `dendrogramWidth: number` (*optional*, default = 100): Maximum amount of pixels that can be taken in by the dendrogram.
+* `dendrogramLineWidth: number` (*optional*, default = 1): Width (in pixels) of each line in the dendrogram.
+* `dendrogramColor: number` (*optional*, default = "#404040"): Color of the lines in the dendrogram (must be a valid HTML color string).
+
+### Functions
 * `getToolTip` (*optional*, default = generic tooltip function) Returns the html to use as tooltip for a cell. Is called
 with a HeatmapValue that represents the current cell and the row and column objects associated with the highlighted 
 cell as parameters. The result of getTooltipTitle is used for the header and getTooltipText is used for the body of 
