@@ -40,3 +40,22 @@ A `TreeviewSettings` object can be used to fully configure the treeview and spec
     * `d: TreeviewNode`: current node for which the color should be determined.
 * `nodeStrokeColor` (*optional*, default = generic stroke color function): Function that returns a color that should be used as the stroke color for a node. Is called with a `TreeviewNode` as paramter. This function needs to return a valid HTML color string and receives 1 parameter:
     * `d: TreeviewNode`: current node for which the stroke color should be determined.
+* `linkStrokeColor` (*optional*, default = generic link stroke color function): Function that returns a color to use as link color between two nodes. This function needs to return a valid HTML color string and receives 1 parameter:
+    * `l: d3.HierarchyPointLink<TreeviewNode>`: Link containing a source and target node for which the link stroke color should be determined.
+* `colorProvider` (*optional*, default = generic color function): Function that returns the color that should be used for a specific node. This actually corresponds to the specific color scale that should be used for this visualization. This function needs to return a valid HTML color string and receives 1 parameter:
+    * `d: TreeviewNode`: current node for which the color should be determined.
+* `getLabel` (*optional*, default = function that returns the name of a node): Function that returns a string that should be used as a label for a node.
+    * `d: TreeviewNode`: Node for which the label should be returned.
+* `getToolTip` (*optional*, default = generic tooltip function) Returns the html to use as tooltip for a node. Is called
+with a node that represents the current node that's being hovered by the user. The result of getTooltipTitle is used for the header and getTooltipText is used for the body of the tooltip by default. This function needs to return a string representing HTML-code that will be executed and receives 1 parameter:
+    * `d: TreeviewNode`: Node for which the tooltip should be returned.
+**NOTE: Be very cautious in passing user input directly as a result of this function. Please always sanitize the user's
+input before returning it, as this might lead to reflected XSS-attacks.**
+* `getToolTipTitle` (*optional*, default = generic title function) Returns text that's being used for the title of a tooltip. This tooltip provides information to the user about the node that's currently hovered by the mouse cursor. This function needs to return a string representing HTML-code that will be executed and receives 1 parameter:
+    * `d: TreeviewNode`: Node for which the title should be returned.
+**NOTE: Be very cautious in passing user input directly as a result of this function. Please always sanitize the user's
+input before returning it, as this might lead to reflected XSS-attacks.**
+* `getToolTipText` (*optional*, default = generic body function) Returns text that's being used for the body of a tooltip. This tooltip provides information to the user about the node that's currently hovered by the mouse cursor. This function needs to return a string representing HTML-code that will be executed and receives 1 parameter:
+    * `d: TreeviewNode`: Node for which the tooltip body text should be returned.
+**NOTE: Be very cautious in passing user input directly as a result of this function. Please always sanitize the user's
+input before returning it, as this might lead to reflected XSS-attacks.**
