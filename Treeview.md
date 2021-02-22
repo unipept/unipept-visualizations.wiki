@@ -16,6 +16,40 @@ The constructor of the `Treeview` class automatically starts rendering the treev
 * `data: DataNodeLike`: The root node of the hierarchical data that should be rendered by this treeview. See [`DataNode`](https://github.com/unipept/unipept-visualizations/wiki/DataNode) for how to construct these objects properly.
 * `options: TreeviewSettings` (*optional*): Can be used to configure the treeview before rendering. See below for all the options that are currently supported.
 
+## TreeviewNode
+A subclass of the `DataNode` class that has a few extra utility methods. A `TreeviewNode` can be collapsed or expanded (together with all of its children). The following methods are supported and are not available on regular `DataNode` objects:
+
+### `isCollapsed: boolean`
+Returns true if the current node is in the collapsed state (which means that its children should not be rendered at this moment).
+
+### `setCollapsed: void`
+Function that accepts one parameter which is used to change the collapsed state of this node.
+* `value: boolean`: Pass true to collapse this node, pass false otherwise.
+
+### `isSelected: boolean`
+Returns true if the current node is selected.
+
+### `setSelected: void`
+Mark this node and all of its children as (de)selected.
+* `value: boolean`: Pass true to mark this node (and all children) as selected. Pass false otherwise.
+
+### `collapseAll: void`
+Recursively collapse all children of this node.
+
+### `collapse: void`
+Collapse this node (and none of its children).
+
+### `expandAll: void`
+Expand this node and all of its children recursively.
+
+### `expand: void`
+Expand this node and all children that are at maximum `i` levels deeper than the current node.
+* `i: number`: Maximum amount of levels deeper at which nodes will be expanded.
+
+### `setColor: void`
+Recursively set the color of this node and all of its children.
+* `color: string`: Color that should be associated with this node and all children.
+
 ## TreeviewSettings
 A `TreeviewSettings` object can be used to fully configure the treeview and specifies a variety of different properties:
 
