@@ -2,7 +2,7 @@ The Treeview is a visualization for hierarchical quantitative data that renders 
 
 ![Treeview showcase](https://raw.githubusercontent.com/unipept/unipept-visualizations/develop/examples/treeview-taxonomy.png)
 
-A [live example of this visualization](https://observablehq.com/@pverscha/unipept-heatmap-v2-live-example) can be found on Observable.
+A [live example](https://observablehq.com/@pverscha/unipept-treeview-v2-live-example) of this visualization can be found on Observable.
 
 # Internals
 The treeview visualization internally works with an SVG. This solution proves to be fast enough for almost any kind of input. The SVG can directly be downloaded or converted to a PNG using an external library (such as [Canvg](https://github.com/canvg/canvg)).
