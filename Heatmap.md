@@ -1,7 +1,7 @@
 The Heatmap is a visualization that shows magnitude of a phenomenon as color in two dimensions. The brightness of every cell in the heatmap depends on the value of the underlying data point. All rows and columns of the heatmap can be clustered and reordered. This means that rows and columns that are most similar to each other will be placed close to each other. A dendrogram can, optionally, be enabled which shows the different steps in which clusters are merged. For more information on clustering, see this [page on Wikipedia](https://en.wikipedia.org/wiki/UPGMA) about the UPGMA algorithm.
 
 ![Heatmap showcase](https://raw.githubusercontent.com/unipept/unipept-visualizations/develop/examples/heatmap.png)
-A [live example of this visualization](https://observablehq.com/@pverscha/unipept-heatmap-v2-live-example) can be found on Observable.
+A [live example](https://observablehq.com/@pverscha/unipept-heatmap-v2-live-example/2) of this visualization can be found on Observable.
 
 # Internals
 The heatmap has been developed to render large amounts of data as fast as possible. To achieve this goal, it uses a HTML Canvas under the hood (in combination with D3v6). The native refresh speed of most monitors can be achieved with heatmaps consisting of up to 300 * 300 elements.
