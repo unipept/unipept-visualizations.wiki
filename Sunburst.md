@@ -1,7 +1,7 @@
 The sunburst is a visualization for hierarchical quantitative data that renders a circular node with multiple subnodes that depict all parent-child relationships from the source data.
 
 ![Sunburst showcase](https://raw.githubusercontent.com/unipept/unipept-visualizations/develop/examples/sunburst-taxonomy.png)
-A live example of this visualization can be found on Observable.
+A [live example](https://observablehq.com/@pverscha/unipept-sunburst-v2-live-example) of this visualization can be found on Observable.
 
 # Internals
 The sunburst visualization works with an SVG under-the-hood. It can thus easily be exported as an SVG file. In order to speed up the rendering process, only nodes that are currently visible are rendered.
