@@ -45,3 +45,5 @@ input before returning it, as this might lead to reflected XSS-attacks.**
     * `d: DataNode`: Node for which the tooltip body text should be returned.
 **NOTE: Be very cautious in passing user input directly as a result of this function. Please always sanitize the user's
 input before returning it, as this might lead to reflected XSS-attacks.**
+* `getLevel` (*optional*, default = generic level function) Returns the level that's associated with the given node. This function should return an integer and receives one parameter:
+    * `x: d3.HierarchyRectangularNode<DataNode>`: The node for which the level should be returned. Please note that this is not a regular `DataNode`, but instead a `d3.HierarchyRectangularNode<DataNode>`.
