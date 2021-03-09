@@ -101,6 +101,8 @@ heatmap's performance.
 * `dendrogramWidth: number` (*optional*, default = 100): Maximum amount of pixels that can be taken in by the dendrogram.
 * `dendrogramLineWidth: number` (*optional*, default = 1): Width (in pixels) of each line in the dendrogram.
 * `dendrogramColor: number` (*optional*, default = "#404040"): Color of the lines in the dendrogram (must be a valid HTML color string).
+* `clusteringAlgorithm: Clusterer` (*optional*, default = `UPGMAClusterer`): Defines which clustering algorithm should be used. Must implement the `Clusterer` interface.
+* `reorderer: Reorderer` (*optional*, default = `MOLOReorderer`): Defines which reordering algorithm for the leaves of the clustering dendrogram should be used. Must implement the `Reorderer` interface.
 
 ### Functions
 * `getToolTip` (*optional*, default = generic tooltip function) Returns the html to use as tooltip for a cell. Is called
