@@ -1,5 +1,7 @@
 The DataNode class is used to recursively describe hierarchical data for the visualizations that work with hierarchical data (e.g. treeview, treemap and sunburst).
 
+**NOTE: Please take care when "reusing" data for multiple invocations of the visualizations. The visualizations update some of the properties of the objects passed in the constructor. This could cause conflicts if these objects are then shared over multiple visualizations at the same time. If required, you can create a deep copy of an object by performing `JSON.parse(JSON.stringify(obj))`.**
+
 # API
 ## DataNode
 ### `constructor`
