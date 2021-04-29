@@ -54,7 +54,7 @@ value, row index, column index and color for one square of the grid.
 * `colId`: Column index of the current position of this value in the heatmap grid.
 * `color`: Color that's associated with this value.
 
-## HeatmapSettingss
+## HeatmapSettings
 A `HeatmapSettings` object can be used to fully configure the heatmap and specifies a variety of properties that can
 be used to complete change the heatmap:
 
