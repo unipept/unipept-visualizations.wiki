@@ -26,8 +26,8 @@ The constructor of the `Sunburst` class automatically starts rendering the sunbu
 * `colorPalette: string[]` (*optional*, default = ColorPalette.DEFAULT_COLORS): Default color palette that should be used for the node colors. Use one of the predefined palettes from the [`ColorPalette`](https://github.com/unipept/unipept-visualizations/wiki/ColorPalette) class if you lack inspiration.
 * `fixedColorPalette: string[]` (*optional*, default = ColorPalette.FIXED_COLORS): Color palette that should be used when the `useFixedColors` option has been set. Use one of the predefined palettes from the [`ColorPalette`](https://github.com/unipept/unipept-visualizations/wiki/ColorPalette) class if you lack inspiration.
 * `enableBreadcrumbs: boolean` (*optional*, default = true): Should breadcrumbs be shown to the right of the sunburst visualization?
-* `levels: number` (*optional, default = 4): With how many levels at once can the user interact in the visualization?
-* `animationDuration: number` (*optional, default = 1000): How long should the animation between different states of the sunburst last? (This time is given in milliseconds).
+* `levels: number` (*optional*, default = 4): With how many levels at once can the user interact in the visualization?
+* `animationDuration: number` (*optional*, default = 1000): How long should the animation between different states of the sunburst last? (This time is given in milliseconds).
 
 ### Functions
 * `rerootCallback` (*optional*, default = identity function): Function that's called whenever the user clicks on a node. This function should not return anything and is called with 1 parameter:
