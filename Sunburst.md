@@ -1,7 +1,7 @@
 The sunburst visualization consists of a collection of concentric circles that are all further divided in categories. Each circle represents one level of the hierarchy of the input data and consists of multiple categories, one for each node at the current level. The innermost circle of the sunburst corresponds with the root node, while the hierarchy moves outward from the center.
 
 ![Sunburst showcase](https://raw.githubusercontent.com/unipept/unipept-visualizations/develop/examples/sunburst-taxonomy.png)
-A [live example](https://observablehq.com/@pverscha/unipept-sunburst-v2-live-example) of this visualization can be found on Observable.
+A [live example](https://observablehq.com/@unipept/sunburst-example) of this visualization can be found on Observable.
 
 # Internals
 The sunburst visualization works with an SVG under-the-hood. It can thus easily be exported as an SVG file. In order to speed up the rendering process, only nodes that are currently visible are rendered.
