@@ -1,7 +1,7 @@
 The treemap is a visualization for hierarchical quantitative data that renders a collection of nested rectangles that visually depict the parent-child relationships of the provided hierarchy.
 
 ![Treemap showcase](https://raw.githubusercontent.com/unipept/unipept-visualizations/develop/examples/treemap-taxonomy.png)
-A [live example](https://observablehq.com/@pverscha/unipept-treemap-v2-live-example) of this visualization can be found on Observable.
+A [live example](https://observablehq.com/@unipept/treeview-example) of this visualization can be found on Observable.
 
 # Internals
 The treemap visualization is rendered using plain HTML (`div`-tags). This means that the visualization cannot easily be exported as an SVG file. You can, however, convert the image to a PNG of an arbitrary size and export that, if required.
