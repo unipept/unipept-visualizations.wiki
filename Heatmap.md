@@ -8,6 +8,28 @@ The heatmap has been developed to render large amounts of data as fast as possib
 
 The heatmap uses the UPGMA algorithm to cluster the different rows and columns and uses the [MOLO heuristic](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4162509/) to reorder the clustered items.
 
+## Modular Leaf Ordering (MOLO)
+The MOLO-heuristic is a technique that can be used to reorder a dendrogram. It's main goal is to improve the interpretability of a dendrogram, while still retaining the intrinsic properties of the cluster-subcluster relationships in a dendrogram. This heuristic can be applied both while constructing the dendrogram or afterwards on a pre-existing dendrogram. The inner workings of the heuristic can be best explained during dendrogram construction, which is what we will do here:
+
+The goal of the algorithm is to pairwise merge clusters until only one big cluster (containing all original data points) remains. The following steps need to be repeated until only one cluster remains:
+
+* Compute the pairwise similarity score for all clusters. Assume that `a` and `b` are most similar, then we need to distinguish three different cases:
+    * **`a` and `b` are both singleton clusters (clusters containing only one data point).** Create a new node `d`. If `a < b` then assign `a` as the left child to `d` and `b` as the right child. If `a >= b` we do the opposite (`b` becomes the left child, `a` becomes the right child).
+    * **`a` is a singleton cluster and `b` is not.** Create a new node `d`. Assign the singleton cluster `a` as the right child of `d` and `b` as the left child.
+    * **`a` and `b` are both non-singleton clusters.** Create a new node `d`. Determine which of `a` and `b` is the subtree with the smallest distance among all of preceding merges and assign this cluster as the left child of `d`. Note that the subtree with the smallest distance among all preceding merges intuitively corresponds to the subtree with the shortest height in the dendrogram.
+
+See this figure for an example of this heuristic:
+
+![Practical example of the MOLO heuristic](https://raw.githubusercontent.com/unipept/unipept-visualizations/develop/docs/resources/molo_heuristic_example.png)
+
+The following steps were performed to come to this result:
+
+1. `A` and `B` are situated closest together and will be merged first. Since `A < B` holds, we will set `A` as the left child of the newly created node.
+2. Singleton clusters `D` and `E` are next and are merged in a similar fashion as `A` and `B`.
+3.  `A-B` and `C` are now the most similar clusters and need to be merged. Since `C` is a singleton cluster and `A-B` is not, we will assign `C` as the left child of the new node.
+4. The same applies for the clusters `D-E` and `F`.
+5. In the final step we need to consider the clusters `A-B-C` and `D-E-F`. Since `A-B-C` were merged first, this is the subtree with the smallest distance among all preceding merges. This means that `A-B-C` should be placed as the left child of the final root node, resulting in the dendrogram that can be seen in the figure above.
+
 # API
 ## Heatmap
 ### `constructor`
