@@ -14,7 +14,7 @@ The MOLO-heuristic is a technique that can be used to reorder a dendrogram. It's
 The goal of the algorithm is to pairwise merge clusters until only one big cluster (containing all original data points) remains. The following steps need to be repeated until only one cluster remains:
 
 * Compute the pairwise similarity score for all clusters. Assume that `a` and `b` are most similar, then we need to distinguish three different cases:
-    * **`a` and `b` are both singleton clusters (clusters containing only one data point).** Create a new node `d`. If `a < b` then assign `a` as the left child to `d` and `b` as the right child. If `a >= b` we do the opposite (`b` becomes the left child, `a` becomes the right child).
+    * **`a` and `b` are both singleton clusters (clusters containing only one data point).** Create a new node `d`. The orientation of `a` and `b` (and thus the decision of which cluster should become the left child of `d`) is determined by the order of observations in the input data.
     * **`a` is a singleton cluster and `b` is not.** Create a new node `d`. Assign the singleton cluster `a` as the right child of `d` and `b` as the left child.
     * **`a` and `b` are both non-singleton clusters.** Create a new node `d`. Determine which of `a` and `b` is the subtree with the smallest distance among all of preceding merges and assign this cluster as the left child of `d`. Note that the subtree with the smallest distance among all preceding merges intuitively corresponds to the subtree with the shortest height in the dendrogram.
 
