@@ -1,6 +1,6 @@
 The sunburst visualization consists of a collection of concentric circles that are all further divided in categories. Each circle represents one level of the hierarchy of the input data and consists of multiple categories, one for each node at the current level. The innermost circle of the sunburst corresponds with the root node, while the hierarchy moves outward from the center.
 
-![Sunburst showcase](https://raw.githubusercontent.com/unipept/unipept-visualizations/develop/examples/sunburst-taxonomy.png)
+![Sunburst showcase](https://raw.githubusercontent.com/unipept/unipept-visualizations/main/examples/sunburst-taxonomy.png)
 A [live example](https://observablehq.com/@unipept/sunburst-example) of this visualization can be found on Observable.
 
 # Internals
@@ -22,6 +22,7 @@ The constructor of the `Sunburst` class automatically starts rendering the sunbu
 * `enableTooltips: boolean` (*optional*, default = true): Are tooltips shown when hovering over a node in the sunburst?
 * `radius: number` (*optional*, default = 300): Radius size of the sunburst in pixels.
 * `breadcrumbWidth: number` (*optional*, default = 200): Amount of pixels that are reserved for the breadcrumb bar to the right of the visualization.
+* `className: string` (*optional*, default = "sunburst"): Class name used internally for the rendered object.
 * `useFixedColors: boolean` (*optional*, default = false): Should a fixed set of colors be used for the visualization? This means that nodes that return the same `fixedColorHash` will be shown in the same color (always, even when creating multiple sunbursts).
 * `colorPalette: string[]` (*optional*, default = ColorPalette.DEFAULT_COLORS): Default color palette that should be used for the node colors. Use one of the predefined palettes from the [`ColorPalette`](https://github.com/unipept/unipept-visualizations/wiki/ColorPalette) class if you lack inspiration.
 * `fixedColorPalette: string[]` (*optional*, default = ColorPalette.FIXED_COLORS): Color palette that should be used when the `useFixedColors` option has been set. Use one of the predefined palettes from the [`ColorPalette`](https://github.com/unipept/unipept-visualizations/wiki/ColorPalette) class if you lack inspiration.
@@ -34,16 +35,16 @@ The constructor of the `Sunburst` class automatically starts rendering the sunbu
     * `d: DataNode`: The node that has been clicked by the user and which will become the new root of the visualization.
 * `fixedColorHash` (*optional*, default = function that returns a hash from the node's name). Returns the hashcode that should be used to determine which fixed color needs to be assigned to a node. The hash should be a number and should be the same for all nodes that require the same color. You can use the `stringHash` function provided by the [`StringUtils`](https://github.com/unipept/unipept-visualizations/wiki/StringUtils) class to convert a string to a number. This function takes 1 parameter and returns a number:
     * `d: DataNode`: The node for which the hashcode should be computed.
-* `getToolTip` (*optional*, default = generic tooltip function) Returns the html to use as tooltip for a node. Is called
+* `getTooltip` (*optional*, default = generic tooltip function) Returns the html to use as tooltip for a node. Is called
 with a node that represents the current node that's being hovered by the user. The result of getTooltipTitle is used for the header and getTooltipText is used for the body of the tooltip by default. This function needs to return a string representing HTML-code that will be executed and receives 1 parameter:
     * `d: DataNode`: Node for which the tooltip should be returned.
 **NOTE: Be very cautious in passing user input directly as a result of this function. Please always sanitize the user's
 input before returning it, as this might lead to reflected XSS-attacks.**
-* `getToolTipTitle` (*optional*, default = generic title function) Returns text that's being used for the title of a tooltip. This tooltip provides information to the user about the node that's currently hovered by the mouse cursor. This function needs to return a string representing HTML-code that will be executed and receives 1 parameter:
+* `getTooltipTitle` (*optional*, default = generic title function) Returns text that's being used for the title of a tooltip. This tooltip provides information to the user about the node that's currently hovered by the mouse cursor. This function needs to return a string representing HTML-code that will be executed and receives 1 parameter:
     * `d: DataNode`: Node for which the title should be returned.
 **NOTE: Be very cautious in passing user input directly as a result of this function. Please always sanitize the user's
 input before returning it, as this might lead to reflected XSS-attacks.**
-* `getToolTipText` (*optional*, default = generic body function) Returns text that's being used for the body of a tooltip. This tooltip provides information to the user about the node that's currently hovered by the mouse cursor. This function needs to return a string representing HTML-code that will be executed and receives 1 parameter:
+* `getTooltipText` (*optional*, default = generic body function) Returns text that's being used for the body of a tooltip. This tooltip provides information to the user about the node that's currently hovered by the mouse cursor. This function needs to return a string representing HTML-code that will be executed and receives 1 parameter:
     * `d: DataNode`: Node for which the tooltip body text should be returned.
 **NOTE: Be very cautious in passing user input directly as a result of this function. Please always sanitize the user's
 input before returning it, as this might lead to reflected XSS-attacks.**
@@ -51,3 +52,9 @@ input before returning it, as this might lead to reflected XSS-attacks.**
     * `d: DataNode`: Node for which the label should be returned.
 * `getTitleText` (*optional*, default = returns the label for a node): Function that should return the label or title text that's associated to a breadcrumb for a specific node. This function is called with 1 parameter and should return a string:
     * `d: DataNode`: Node for which the label / title text should be returned.
+* `mouseIn` (*optional*, default = does nothing): Called when the user's pointer starts to move over an item in the sunburst. Returns nothing and takes 2 parameters:
+    * `d: DataNode`: The node that is being hovered.
+    * `mousePosition: { x: number, y: number }`: Pointer position.
+* `mouseMove` (*optional*, default = does nothing): Called when the user's pointer moves while already over an item. Takes the same 2 parameters as `mouseIn`.
+* `mouseOut` (*optional*, default = does nothing): Called when the user's pointer moves out of an item it was previously over. Takes 1 parameter:
+    * `d: DataNode`: The node the pointer left.

@@ -1,10 +1,10 @@
 The Heatmap is a visualization that shows magnitude of a phenomenon as color in two dimensions. The brightness of every cell in the heatmap depends on the value of the underlying data point. All rows and columns of the heatmap can be clustered and reordered. This means that rows and columns that are most similar to each other will be placed close to each other. A dendrogram can, optionally, be enabled which shows the different steps in which clusters are merged. For more information on clustering, see this [page on Wikipedia](https://en.wikipedia.org/wiki/UPGMA) about the UPGMA algorithm.
 
-![Heatmap showcase](https://raw.githubusercontent.com/unipept/unipept-visualizations/develop/examples/heatmap.png)
+![Heatmap showcase](https://raw.githubusercontent.com/unipept/unipept-visualizations/main/examples/heatmap.png)
 A [live example](https://observablehq.com/@unipept/heatmap-example) of this visualization can be found on Observable.
 
 # Internals
-The heatmap has been developed to render large amounts of data as fast as possible. To achieve this goal, it uses a HTML Canvas under the hood (in combination with D3v6). The native refresh speed of most monitors can be achieved with heatmaps consisting of up to 300 * 300 elements.
+The heatmap has been developed to render large amounts of data as fast as possible. To achieve this goal, it uses a HTML Canvas under the hood (in combination with D3). The native refresh speed of most monitors can be achieved with heatmaps consisting of up to 300 * 300 elements.
 
 The heatmap uses the UPGMA algorithm to cluster the different rows and columns and uses the [MOLO heuristic](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4162509/) to reorder the clustered items.
 
@@ -20,7 +20,7 @@ The goal of the algorithm is to pairwise merge clusters until only one big clust
 
 See this figure for an example of this heuristic:
 
-![Practical example of the MOLO heuristic](https://raw.githubusercontent.com/unipept/unipept-visualizations/develop/docs/resources/molo_heuristic_example.png)
+![Practical example of the MOLO heuristic](https://raw.githubusercontent.com/unipept/unipept-visualizations/main/docs/resources/molo_heuristic_example.png)
 
 The following steps were performed to come to this result:
 
@@ -127,7 +127,7 @@ heatmap's performance.
 * `reorderer: Reorderer` (*optional*, default = `MOLOReorderer`): Defines which reordering algorithm for the leaves of the clustering dendrogram should be used. Must implement the `Reorderer` interface.
 
 ### Functions
-* `getToolTip` (*optional*, default = generic tooltip function) Returns the html to use as tooltip for a cell. Is called
+* `getTooltip` (*optional*, default = generic tooltip function) Returns the html to use as tooltip for a cell. Is called
 with a HeatmapValue that represents the current cell and the row and column objects associated with the highlighted 
 cell as parameters. The result of getTooltipTitle is used for the header and getTooltipText is used for the body of 
 the tooltip by default. This function needs to return a string representing HTML-code that will be executed and 
