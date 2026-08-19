@@ -18,6 +18,13 @@ The constructor of the `Barplot` class automatically starts rendering the barplo
 * `data: Bar[]`: One entry per bar. See below for the shape of a `Bar`.
 * `options: BarplotSettings` (*optional*): Can be used to configure the barplot before rendering. See below for all the options that are currently supported.
 
+### `resize`
+Resize the visualization to a new width and render it again with the data and the options that were passed to the
+constructor. Takes a single argument:
+* `newWidth: number`: Desired new total width of the visualization (in pixels).
+
+There is no height argument: the height follows from the contents, as described under `height` below.
+
 ## Data format
 Unlike the treeview, treemap and sunburst, the barplot does not take hierarchical data. It takes a flat list of bars, each holding a flat list of items:
 
@@ -48,7 +55,7 @@ const data = [
 
 ### Values
 * `width: number` (*optional*, default = 800): Total width of the visualization in pixels.
-* `height: number` (*optional*, default = 800): Total height of the visualization in pixels.
+* `height: number` (*optional*, default = 800): **Ignored by the barplot.** A barplot is as tall as the bars, the axis and the legend it holds, so its height follows from the data and from `barHeight` rather than being something that can be set. The setting exists because it is inherited from the shared settings.
 * `orientation: "horizontal" | "vertical"` (*optional*, default = "vertical"): Where the legend goes. In `horizontal` mode the legend sits to the right of the plot area; in `vertical` mode it sits below the plot.
 * `barHeight: number` (*optional*, default = 75): Height of a single bar in pixels.
 * `className: string` (*optional*, default = "barplot"): Class name used internally for the rendered element.
