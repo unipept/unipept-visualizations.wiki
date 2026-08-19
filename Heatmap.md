@@ -62,6 +62,8 @@ in a Worker thread to avoid blocking the main UI-thread in that case. This metho
 * `squarePadding: number = 2`: Amount of space between squares in both the horizontal and vertical direction (in pixels).
 * `visualizationTextPadding: number = 4`: Amount of space between the heatmap itself and the labels on both axes.
 
+When `enableLegend` is true, the legend is included underneath the grid in the exported SVG as well.
+
 ### `resize`
 Resize the canvas and the embedded visualization without resetting all other state. If you need to change the dimensions of the heatmap without triggering the animations, you should use this method. The following arguments are required:
 * `newWidth: number`: Desired new width of the visualization (in pixels).
@@ -125,6 +127,24 @@ heatmap's performance.
 * `dendrogramColor: number` (*optional*, default = "#404040"): Color of the lines in the dendrogram (must be a valid HTML color string).
 * `clusteringAlgorithm: Clusterer` (*optional*, default = `UPGMAClusterer`): Defines which clustering algorithm should be used. Must implement the `Clusterer` interface.
 * `reorderer: Reorderer` (*optional*, default = `MOLOReorderer`): Defines which reordering algorithm for the leaves of the clustering dendrogram should be used. Must implement the `Reorderer` interface.
+* `enableLegend: boolean` (*optional*, default = false): Should a legend that maps the used colors onto the values they represent be rendered underneath the grid? The legend takes up part of the configured `height`, so that the visualization as a whole keeps the requested dimensions.
+* `legend: HeatmapLegendSettings` (*optional*): Settings for the legend area. Only used when `enableLegend` is true. See below.
+
+## HeatmapLegendSettings
+Settings for the legend that is rendered underneath the grid when `enableLegend` is true. The legend shows the same
+discrete color buckets that the grid itself uses, so it also shows how coarse the color scale is when `colorBuckets`
+is set to a low value.
+
+* `padding: VisualizationPadding` (*optional*, default = `{ top: 8, right: 0, bottom: 0, left: 0 }`): Padding around the legend area.
+* `title: string` (*optional*, default = ""): Title that's rendered above the color bar. No title is rendered when this string is empty.
+* `titleFontSize: number` (*optional*, default = 14): Size in pixels of the legend title.
+* `width: number` (*optional*, default = 240): Width in pixels of the color bar. The bar is shrunk when less horizontal space is available.
+* `height: number` (*optional*, default = 12): Height in pixels of the color bar.
+* `labelFontSize: number` (*optional*, default = 12): Size in pixels of the tick labels underneath the color bar.
+* `ticks: number` (*optional*, default = 5): Amount of tick labels that should be rendered underneath the color bar. This value is
+a hint: the exact amount of ticks is chosen such that all of them sit at a round value.
+* `tickFormat: (value: number) => string` (*optional*, default = `value => value.toFixed(2)`): Converts a value of the color scale,
+from the interval [0, 1], into the label that is shown for the corresponding tick.
 
 ### Functions
 * `getTooltip` (*optional*, default = generic tooltip function) Returns the html to use as tooltip for a cell. Is called
