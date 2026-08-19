@@ -14,6 +14,16 @@ The constructor of the `Sunburst` class automatically starts rendering the sunbu
 * `data: DataNodeLike`: The root node of the hierarchical data that should be rendered by this sunburst. See [`DataNode`](https://github.com/unipept/unipept-visualizations/wiki/DataNode) for how to construct these objects properly.
 * `options: SunburstSettings` (*optional*): Can be used to configure the sunburst before rendering. See bellow for all the options that are currently supported.
 
+### `reroot`
+Change the root of the visualization to the node with the given ID. The reroot is only carried out when a node with
+that ID exists; nothing happens when no node is found. This method takes the following arguments:
+* `nodeId: number`: ID of the node that should become the new root of the tree.
+* `triggerCallback: boolean = true`: Should `rerootCallback` be called for this node?
+
+### `reset`
+Return the visualization to its initial view, with the root of the tree at the centre again. Note that this goes
+through the same path as a reroot to the root node, so `rerootCallback` **is** called.
+
 ## SunburstSettings
 
 ### Values

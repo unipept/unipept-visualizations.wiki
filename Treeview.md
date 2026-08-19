@@ -16,6 +16,9 @@ The constructor of the `Treeview` class automatically starts rendering the treev
 * `data: DataNodeLike`: The root node of the hierarchical data that should be rendered by this treeview. See [`DataNode`](https://github.com/unipept/unipept-visualizations/wiki/DataNode) for how to construct these objects properly.
 * `options: TreeviewSettings` (*optional*): Can be used to configure the treeview before rendering. See below for all the options that are currently supported.
 
+### `reset`
+Rerender the visualization from the root of the tree, undoing any nodes the user expanded or collapsed.
+
 ## TreeviewNode
 A subclass of the `DataNode` class that has a few extra utility methods. A `TreeviewNode` can be collapsed or expanded (together with all of its children). The following methods are supported and are not available on regular `DataNode` objects:
 

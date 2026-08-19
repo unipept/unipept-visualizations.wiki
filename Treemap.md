@@ -14,6 +14,22 @@ The constructor of the `Treemap` class automatically starts rendering the treema
 * `data: DataNodeLike`: The root node of the hierarchical data that should be rendered by this treemap. See [`DataNode`](https://github.com/unipept/unipept-visualizations/wiki/DataNode) for how to construct these objects properly.
 * `options: TreemapSettings` (*optional*): Can be used to configure the treemap before rendering. See below for all the options that are currently supported.
 
+### `reroot`
+Change the root of the visualization to the node with the given ID. The reroot is only carried out when a node with
+that ID exists; nothing happens when no node is found. This method takes the following arguments:
+* `nodeId: number`: ID of the node that should become the new root of the tree.
+* `triggerCallback: boolean = true`: Should `rerootCallback` be called for this node?
+
+### `reset`
+Return the visualization to its initial view, with the root of the tree filling the treemap again. Unlike the
+sunburst's `reset`, this does **not** call `rerootCallback`.
+
+### `resize`
+Resize the visualization without resetting the current view: the node that is currently rooted stays rooted. The
+following arguments are required:
+* `newWidth: number`: Desired new width of the visualization (in pixels).
+* `newHeight: number`: Desired new height of the visualization (in pixels).
+
 ## TreemapSettings
 A `TreemapSettings` object can be used to fully configure the treemap and specifies a variety of different properties:
 
