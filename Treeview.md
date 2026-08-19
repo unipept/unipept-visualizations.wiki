@@ -57,6 +57,7 @@ A `TreeviewSettings` object can be used to fully configure the treeview and spec
 * `width: number` (*optional*, default = 800): Maximum width of the visualization in pixels.
 * `height: number` (*optional*, default = 800): Maximum height of the visualization in pixels.
 * `enableTooltips: boolean` (*optional*, default = true): Are tooltips shown when hovering over a node in the treeview?
+* `tooltipContainer: HTMLElement | string | null` (*optional*, default = null): Element the tooltip is appended to, or a selector for it. The default is the body of the document that holds the visualization, and visualizations that share a container also share a single tooltip element. Browsers that support the popover API show the tooltip in the top layer, which is painted above a fullscreen element, so this only needs to be set for fullscreen support in browsers that do not: point it at the element that is made fullscreen and the tooltip goes fullscreen along with it.
 * `colorProviderLevels: number` (*optional*, default = 1): How many levels deep the `colorProvider` function is called, and thus up until which depth nodes are explicitly coloured. By default only the direct children of the root node are distinctly coloured.
 * `minNodeSize: number` (*optional*, default = 2): The minimal size of a node in pixels.
 * `maxNodeSize: number` (*optional*, default = 105): The maximum size of a node in pixels.

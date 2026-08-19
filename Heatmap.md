@@ -86,6 +86,7 @@ be used to complete change the heatmap:
 * `width: number` (*optional*, default = 800): Maximum width of the visualization in pixels.
 * `height: number` (*optional*, default = 800): Maximum height of the visualization in pixels.
 * `enableTooltips: boolean` (*optional*, default = true): Are tooltips shown when hovering over an element in the heatmap? 
+* `tooltipContainer: HTMLElement | string | null` (*optional*, default = null): Element the tooltip is appended to, or a selector for it. The default is the body of the document that holds the visualization, and visualizations that share a container also share a single tooltip element. Browsers that support the popover API show the tooltip in the top layer, which is painted above a fullscreen element, so this only needs to be set for fullscreen support in browsers that do not: point it at the element that is made fullscreen and the tooltip goes fullscreen along with it.
 * `initialTextWidth: number` (*optional*, default = 100): The amount of pixels that can maximally be used for row labels when 
 initially rendering the heatmap.
 * `initialTextHeight: number` (*optional*, default = 100): The amount of pixels that can maximally be used for column labels 

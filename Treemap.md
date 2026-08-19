@@ -21,6 +21,7 @@ A `TreemapSettings` object can be used to fully configure the treemap and specif
 * `width: number` (*optional*, default = 800): Maximum width of the visualization in pixels.
 * `height: number` (*optional*, default = 800): Maximum height of the visualization in pixels.
 * `enableTooltips: boolean` (*optional*, default = true): Are tooltips shown when hovering over a node in the treemap?
+* `tooltipContainer: HTMLElement | string | null` (*optional*, default = null): Element the tooltip is appended to, or a selector for it. The default is the body of the document that holds the visualization, and visualizations that share a container also share a single tooltip element. Browsers that support the popover API show the tooltip in the top layer, which is painted above a fullscreen element, so this only needs to be set for fullscreen support in browsers that do not: point it at the element that is made fullscreen and the tooltip goes fullscreen along with it.
 * `className: string` (*optional*, default = "treemap"): Class name associated with the element this treemap is rendered in.
 * `levels: number | undefined` (*optional*, default = undefined): Maximum depth of the data object. By default the actual depth of the given data is used.
 * `labelHeight: number` (*optional*, default = 10): Height (in pixels) of the breadcrumb bar.

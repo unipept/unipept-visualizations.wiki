@@ -20,6 +20,7 @@ The constructor of the `Sunburst` class automatically starts rendering the sunbu
 * `width: number` (*optional*, default = 800): Maximum width of the visualization in pixels.
 * `height: number` (*optional*, default = 800): Maximum height of the visualization in pixels.
 * `enableTooltips: boolean` (*optional*, default = true): Are tooltips shown when hovering over a node in the sunburst?
+* `tooltipContainer: HTMLElement | string | null` (*optional*, default = null): Element the tooltip is appended to, or a selector for it. The default is the body of the document that holds the visualization, and visualizations that share a container also share a single tooltip element. Browsers that support the popover API show the tooltip in the top layer, which is painted above a fullscreen element, so this only needs to be set for fullscreen support in browsers that do not: point it at the element that is made fullscreen and the tooltip goes fullscreen along with it.
 * `radius: number` (*optional*, default = 300): Radius size of the sunburst in pixels.
 * `breadcrumbWidth: number` (*optional*, default = 200): Amount of pixels that are reserved for the breadcrumb bar to the right of the visualization.
 * `className: string` (*optional*, default = "sunburst"): Class name used internally for the rendered object.

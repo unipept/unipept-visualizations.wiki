@@ -60,6 +60,7 @@ const data = [
 * `showValuesInBars: boolean` (*optional*, default = true): Show the count values inside the bar chunks themselves? Values are only drawn for chunks that are wide enough to hold them, so enabling this does not guarantee a label on every chunk.
 * `valuesInBarsFontSize: number` (*optional*, default = 12): Size in pixels of the values drawn inside the bars.
 * `enableTooltips: boolean` (*optional*, default = true): Show tooltips when hovering over a chunk of a bar?
+* `tooltipContainer: HTMLElement | string | null` (*optional*, default = null): Element the tooltip is appended to, or a selector for it. The default is the body of the document that holds the visualization, and visualizations that share a container also share a single tooltip element. Browsers that support the popover API show the tooltip in the top layer, which is painted above a fullscreen element, so this only needs to be set for fullscreen support in browsers that do not: point it at the element that is made fullscreen and the tooltip goes fullscreen along with it.
 * `highlightOnHover: boolean` (*optional*, default = true): Highlight the hovered chunk in every bar, and the corresponding entry in the legend?
 * `chart: BarplotChartSettings` (*optional*): Settings for the chart area. See below.
 * `legend: BarplotLegendSettings` (*optional*): Settings for the legend area. See below.
